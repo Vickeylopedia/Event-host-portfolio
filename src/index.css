@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-royal-purple: #120720;
+    --bg-plum-elevated: #1b0c2e;
+    --bg-adire-lavender: #efe7f4;
+    --surface-violet: #24113d;
+    --text-ivory: #faf6f2;
+    --text-ink: #180a29;
+    --text-muted-lilac: #c8bcd8;
+    --accent-orange: #ff6b1a;
+    --accent-gold: #f2b94b;
+    --accent-royal-violet: #6d28d9;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #120720;
+    color: #faf6f2;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .font-mc-signature {
+    font-family: 'Prata', Georgia, serif;
+    font-weight: 400;
+  }
+
+  .font-hero-sculpture {
+    font-family: 'Gloock', Georgia, serif;
+    font-weight: 400;
+  }
+
+  .font-display-syne {
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'Space Mono', monospace;
+  }
+}
+
+/* Warm Tangerine-Gold Metallic Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff1dc 0%, #f7cb74 34%, #ff823a 70%, #ff6b1a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Infinite Smooth Marquee Keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.moments-carousel-viewport {
+  --slide-w: 88%;
+}
+
+@media (min-width: 768px) {
+  .moments-carousel-viewport {
+    --slide-w: 80%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .moments-carousel-viewport {
+    --slide-w: 72%;
+  }
+}
+
+.animate-carousel-progress {
+  transform-origin: left center;
+  animation: carousel-progress 6.2s linear forwards;
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 24s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 30s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-fast:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+/* Woven Nigerian Adire Lavender-Sandstone Surface (Never Flat White) */
+.bg-adire-sandstone {
+  background-color: #efe7f4;
+  background-image:
+    radial-gradient(rgba(36, 15, 64, 0.068) 1px, transparent 1px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 107, 26, 0.05) 0px,
+      rgba(255, 107, 26, 0.05) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  background-size: 20px 20px, 28px 28px;
+}
+
+/* Interactive Spotlight Card Glow in Vibrant Orange & Royal Violet */
+.portfolio-spotlight-card {
+  position: relative;
+}
+
+.portfolio-spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 107, 26, 0.19),
+    rgba(139, 92, 246, 0.09) 46%,
+    transparent 72%
+  );
+}
+
+.portfolio-spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Woven Royal Purple, Bright Orange & Gold Aso-Oke Hairline Strip */
+.sanyan-weave-strip {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #ff6b1a 0px,
+      #ff6b1a 7px,
+      #140724 7px,
+      #140724 13px,
+      #6d28d9 13px,
+      #6d28d9 22px,
+      #140724 22px,
+      #140724 26px,
+      #f2b94b 26px,
+      #f2b94b 30px,
+      #140724 30px,
+      #140724 36px,
+      #efe7f4 36px,
+      #efe7f4 40px,
+      #140724 40px,
+      #140724 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120720;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d1d66;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 107, 26, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-fast,
+  .animate-marquee-right,
+  .animate-spin-slow,
+  .animate-float-gentle,
+  .animate-carousel-progress {
+    animation: none;
+  }
+}
