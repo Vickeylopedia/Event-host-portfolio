@@ -1,14 +1,9 @@
-import stageCorporateGala from '../assets/images/stage_corporate_gala_1795776533267.jpg';
-import stageLuxuryReception from '../assets/images/stage_luxury_reception_1795776536049.jpg';
-import stageRoyalTraditional from '../assets/images/stage_royal_traditional_1795776536054.jpg';
-import stageDestinationSummit from '../assets/images/stage_destination_summit_1795776536415.jpg';
-
 export type StageCategory =
   | 'All Events'
-  | 'Corporate'
-  | 'Weddings'
-  | 'Traditional'
-  | 'Abroad';
+  | 'Engagements'
+  | 'Hosting'
+  | 'Packaging'
+  | 'Catering';
 
 export interface StageShowcaseItem {
   id: string;
@@ -21,6 +16,7 @@ export interface StageShowcaseItem {
   year: string;
   rolePlayed: string;
   image: string;
+  imagePosition?: string;
   brief: string;
   storyParagraphs: string[];
   highlights: string[];
@@ -36,6 +32,7 @@ export interface RepertoireDiscipline {
   summary: string;
   deliverables: string[];
   previewImage: string;
+  previewPosition?: string;
   previewCaption: string;
   bookingFormat: string;
 }
@@ -51,184 +48,217 @@ export interface ClientVoice {
 }
 
 export const VENUE_AND_PLANNER_LOGOS = [
-  { name: 'ORIENTAL HOTEL', tag: 'LAGOS' },
-  { name: 'THE DORCHESTER', tag: 'LONDON' },
-  { name: 'EKO HOTEL & SUITES', tag: 'LAGOS' },
-  { name: 'ZAPPHAIRE EVENTS', tag: 'PLANNER' },
-  { name: 'TRANSCORP HILTON', tag: 'ABUJA' },
-  { name: 'THE MONARCH', tag: 'LEKKI' },
-  { name: '2706 EVENTS', tag: 'PLANNER' },
-  { name: 'FEDERAL PALACE', tag: 'VI LAGOS' },
-  { name: 'LANDMARK CENTRE', tag: 'LAGOS' },
+  { name: 'OLUWAKEMI ENTERTAINMENT', tag: 'WORLD' },
+  { name: 'TRADITIONAL ENGAGEMENTS', tag: 'CHAIR LADY' },
+  { name: 'BRIDE PRICE PACKAGING', tag: 'ERU IYAWO' },
+  { name: 'WEDDING RECEPTIONS', tag: 'EVENT MC' },
+  { name: 'EVENT CATERING', tag: 'FOOD & CHOPS' },
+  { name: 'ACCEPTANCE LETTERS', tag: 'GOLD FRAMED' },
+  { name: 'BIRTHDAYS & MILESTONES', tag: 'CELEBRATIONS' },
+  { name: 'CULTURE & ELEGANCE', tag: 'LIVE HOSTING' },
 ];
 
 export const SELECTED_STAGES: StageShowcaseItem[] = [
   {
-    id: 'nigeria-leadership-awards-lagos',
+    id: 'live-traditional-hosting',
     indexNumber: '01',
-    title: 'Nigeria Leadership Awards Night',
-    category: 'Corporate',
-    cityVenue: 'Oriental Hotel, Victoria Island, Lagos',
+    title: 'Live Outdoor Celebration & MC Hosting',
+    category: 'Hosting',
+    cityVenue: 'Garden Marquee & Outdoor Venue, Lagos',
+    cityShort: 'Lagos',
+    guestCapacity: '600+ Guests',
+    year: '2025',
+    rolePlayed: 'Event MC & Chair Lady',
+    image: '/portfolio-images/event-live-hosting.jpg',
+    imagePosition: 'object-[50%_18%]',
+    brief:
+      'On the mic in vibrant lime lace and striped Aso-Oke, keeping an outdoor traditional celebration lively with joyful prayers, music cues, and non-stop smiles.',
+    storyParagraphs: [
+      'Outdoor celebrations come alive when the host truly connects with every table. Dressed in vibrant lime green lace and striped Aso-Oke, I led the entire crowd through heartfelt family introductions, playful dance moments, and upbeat sing-alongs.',
+      'From the elders at the high table to friends cheering at the back, everyone stayed engaged, laughing, and dancing right through to the final prayer.',
+    ],
+    highlights: [
+      'Lively, warm mic presence that keeps large outdoor crowds smiling',
+      'Smooth coordination with talking drummers, live band, and DJ',
+      'Respectful Yoruba traditions balanced with easy, joyful energy',
+    ],
+    clientPartner: 'Oluwakemi Entertainment World',
+    bookingFormat: 'Event MC & Hosting',
+  },
+  {
+    id: 'bride-cap-ceremony',
+    indexNumber: '02',
+    title: 'The Bride’s Entrance & Fila Cap Ceremony',
+    category: 'Engagements',
+    cityVenue: 'Traditional Engagement Hall, Lagos',
     cityShort: 'Lagos',
     guestCapacity: '850 Guests',
     year: '2025',
-    rolePlayed: 'Event MC',
-    image: stageCorporateGala,
-    brief:
-      'Hosted an end-of-year awards dinner for business leaders in Lagos—keeping the speeches lively, the jokes clean, and all 14 awards running right on time.',
-    storyParagraphs: [
-      'Company dinners can get stiff very quickly if the host just reads off a script. For this night at Oriental Hotel, the goal was simple: keep the room respected, warm, and awake from the welcome drink to the last award.',
-      'A few speakers swapped order mid-evening, so I worked closely with the stage manager to adjust on the spot. Nobody in the hall noticed a thing, and the whole evening wrapped up right on schedule.',
-    ],
-    highlights: [
-      'Hosted 14 live award presentations without any awkward pauses',
-      'Led a relaxed 20-minute Q&A chat on stage with the keynote speaker',
-      'Finished the full four-hour dinner right on time',
-    ],
-    clientPartner: 'West Africa Leadership Forum',
-    bookingFormat: 'Corporate Event / Dinner',
-  },
-  {
-    id: 'travertine-ballroom-reception',
-    indexNumber: '02',
-    title: 'Chidi & Tolu’s Wedding Reception',
-    category: 'Weddings',
-    cityVenue: 'Landmark Event Centre, Victoria Island',
-    cityShort: 'Lagos',
-    guestCapacity: '1,100 Guests',
-    year: '2025',
-    rolePlayed: 'Wedding MC',
-    image: stageLuxuryReception,
-    brief:
-      'A full 1,100-guest Lagos wedding reception packed with fun entrances, sweet family toasts, and a dance floor that stayed full until the band stopped playing.',
-    storyParagraphs: [
-      'Chidi and Tolu wanted a fun, classy wedding where both their parents’ friends and their own crew would have a great time—no dry jokes and no dragging the programme till midnight.',
-      'From hyping up the bridal train entrance to keeping the toasts short and heartfelt, we moved smoothly into the after-party with the entire hall already up on their feet dancing.',
-    ],
-    highlights: [
-      'High-energy couple and bridal train entrances timed with the live band',
-      'Clean, warm humour that had both uncles and young guests laughing',
-      'Smooth teamwork with the wedding planner, DJ, and catering team',
-    ],
-    clientPartner: '2706 Events · Lagos',
-    bookingFormat: 'Wedding Reception',
-  },
-  {
-    id: 'royal-sanyan-traditional-idana',
-    indexNumber: '03',
-    title: 'Adebowale & Folarin Traditional Engagement',
-    category: 'Traditional',
-    cityVenue: 'The Monarch Event Centre, Lekki',
-    cityShort: 'Lagos',
-    guestCapacity: '950 Guests',
-    year: '2025',
     rolePlayed: 'Chair Lady',
-    image: stageRoyalTraditional,
+    image: '/portfolio-images/event-bride-ceremony.jpg',
+    imagePosition: 'object-[50%_15%]',
     brief:
-      'Hosted the bride’s side for a lively Yoruba traditional engagement, blending proper family respect and sweet prayers with easy English explanations for non-Yoruba guests.',
+      'Standing proudly beside the glowing bride as she steps out with the groom’s embroidered Fila cap—guiding one of the sweetest traditions of a Yoruba engagement.',
     storyParagraphs: [
-      'A good traditional engagement should honour the elders and still be fun for everyone watching. Standing for the bride’s family as Chair Lady, I guided the introductions, letter reading, and prayers with joy and grace.',
-      'Since many of the groom’s friends travelled in from abroad, I translated the Yoruba proverbs and playful moments into clear English so nobody felt left out.',
+      'The bride’s unveiling and cap-placing moment is always the heart of a Yoruba traditional engagement. As Chair Lady, I guided the bride step by step with warm prayers, gentle humour, and clear cues so her family and photographer captured every smile.',
+      'For guests attending a Yoruba engagement for the first time, I shared short, natural English explanations so both families felt completely included in the celebration.',
     ],
     highlights: [
-      'Warm, respectful family introductions and proposal letter reading',
-      'Easy live English translation so non-Yoruba guests followed every joke',
-      'Wrapped up the engagement right on time for photos and reception',
+      'Warm, graceful Chair Lady guidance for the bride’s entrance and unveiling',
+      'Joyful, respectful presentation of the groom’s Fila cap and family blessings',
+      'Natural bilingual hosting in Yoruba and English for every guest',
     ],
-    clientPartner: 'Zapphaire Events · Lagos',
+    clientPartner: 'Private Family Engagement · Lagos',
     bookingFormat: 'Traditional Engagement (Chair Lady)',
   },
   {
-    id: 'mayfair-dorchester-destination',
-    indexNumber: '04',
-    title: 'Amara & Damilola’s London Wedding',
-    category: 'Abroad',
-    cityVenue: 'The Dorchester, Mayfair, London',
-    cityShort: 'London',
-    guestCapacity: '420 Guests',
-    year: '2024',
-    rolePlayed: 'Full-Day MC & Chair Lady',
-    image: stageDestinationSummit,
+    id: 'bride-price-packaging',
+    indexNumber: '03',
+    title: 'Luxury Bride Price & Eru Iyawo Packaging',
+    category: 'Packaging',
+    cityVenue: 'Full Engagement Gift Display, Lagos',
+    cityShort: 'Lagos',
+    guestCapacity: 'Full Family List',
+    year: '2025',
+    rolePlayed: 'Packaging & Styling',
+    image: '/portfolio-images/service-bride-price-packaging.jpg',
+    imagePosition: 'object-center',
     brief:
-      'Hosted both the afternoon traditional rites and the evening dinner party in London for families and friends who flew in from Nigeria, the UK, and the US.',
+      'Neatly wrapped Ankara gift boxes, stacked tubers of yam, golden ribboned hampers, fresh fruit baskets, and framed plaques styled beautifully for the engagement presentation.',
     storyParagraphs: [
-      'Hosting in London comes with strict hotel finish times, so good timing matters just as much as good vibes. I met with the venue team ahead of the wedding to lock down every cue.',
-      'We went from playful Yoruba engagement traditions in the afternoon straight into a warm, joyful evening dinner and dance party—bringing full Lagos energy right into Mayfair.',
+      'Presentation matters deeply when the groom’s family brings the engagement list. Every box, fabric wrap, fruit basket, and yam stack was arranged cleanly to match the gold-and-greenery backdrop.',
+      'From sourcing fresh fruits and quality hampers to wrapping each box with matching ribbons and bows, we take the stress completely off both families before the engagement morning.',
     ],
     highlights: [
-      'Hosted both the afternoon traditional ceremony and evening reception',
-      'Worked cleanly with the hotel crew to beat strict venue curfews',
-      'Kept Nigerian, British, and international guests cheering together all night',
+      'Custom-wrapped Ankara & Aso-Oke gift boxes with matching gold bows',
+      'Neat presentation of yams, fresh pineapples, fruit baskets, and hampers',
+      'Delivered and styled cleanly at the venue ahead of family introductions',
     ],
-    clientPartner: 'Private Family Event · London',
-    bookingFormat: 'Destination / Private Party',
+    clientPartner: 'Oluwakemi Entertainment World',
+    bookingFormat: 'Bride Price Packaging',
+  },
+  {
+    id: 'framed-acceptance-letters',
+    indexNumber: '04',
+    title: 'Gold-Framed Proposal & Acceptance Letters',
+    category: 'Packaging',
+    cityVenue: 'Custom Engagement Keepsakes',
+    cityShort: 'Lagos',
+    guestCapacity: 'Bespoke Keepsake',
+    year: '2025',
+    rolePlayed: 'Engagement Keepsakes',
+    image: '/portfolio-images/service-acceptance-letter.jpg',
+    imagePosition: 'object-center',
+    brief:
+      'Ornate gold-framed Marriage Proposal and Acceptance Letters prepared with shimmering metallic borders so both families hold a lasting keepsake from the day.',
+    storyParagraphs: [
+      'Reading the Proposal and Marriage Acceptance Letters is a highlight everyone looks forward to during a traditional engagement. Instead of loose paper, we prepare richly detailed, gold-framed plaques that look stunning in photos and videos.',
+      'Each letter is written respectfully with the families’ names and details, ready to be presented live on stage and displayed proudly at home afterward.',
+    ],
+    highlights: [
+      'Ornate gold filigree frames with elegant wedding ring accents',
+      'Custom wording tailored with both families’ names and blessings',
+      'Matching Proposal Letter & Marriage Acceptance Letter sets available',
+    ],
+    clientPartner: 'Oluwakemi Entertainment World',
+    bookingFormat: 'Framed Proposal & Acceptance Letters',
+  },
+  {
+    id: 'outdoor-celebration-catering',
+    indexNumber: '05',
+    title: 'Outdoor Wedding Hosting & Event Catering',
+    category: 'Catering',
+    cityVenue: 'Open-Air Reception & Banquet Grounds, Lagos',
+    cityShort: 'Lagos',
+    guestCapacity: '500 Guests',
+    year: '2025',
+    rolePlayed: 'Host & Event Catering',
+    image: '/portfolio-images/event-outdoor-celebration.jpg',
+    imagePosition: 'object-[50%_16%]',
+    brief:
+      'Bringing warm Chair Lady hospitality and delicious Nigerian event catering together at an outdoor reception—making sure guests enjoy great food and great vibes.',
+    storyParagraphs: [
+      'A celebration is never truly complete until the food is delicious and served right on time. Alongside hosting in blush-pink lace and striped Aso-Oke, my catering team prepared and served hot Nigerian party favourites, small chops, and chilled refreshments.',
+      'Because hosting and catering worked hand in hand under one roof, every table was served smoothly without breaking the flow of the party.',
+    ],
+    highlights: [
+      'Freshly prepared Nigerian party dishes, small chops, and traditional treats',
+      'Clean, timely table service coordinated smoothly with the event schedule',
+      'Warm personal hospitality from welcome drinks to the final dance',
+    ],
+    clientPartner: 'Oluwakemi Entertainment World',
+    bookingFormat: 'Event Catering & Hosting',
   },
 ];
 
 export const REPERTOIRE_DISCIPLINES: RepertoireDiscipline[] = [
   {
-    id: 'corporate-gala',
+    id: 'chair-lady-engagements',
     index: '01',
-    title: 'Corporate Events, Dinners & Awards',
-    tag: 'Work & Business',
-    summary:
-      'Smart, natural hosting for end-of-year parties, award nights, conferences, and brand launches. I keep your guests engaged, your bosses proud, and the programme right on time.',
-    deliverables: [
-      'Pre-event call to go through your programme and speaker list',
-      'Lively hosting for awards, panels, and Q&A sessions',
-      'Clean, relatable humour that fits every kind of corporate room',
-    ],
-    previewImage: stageCorporateGala,
-    previewCaption: 'Nigeria Leadership Awards · Oriental Hotel, Lagos',
-    bookingFormat: 'Corporate Event / Dinner',
-  },
-  {
-    id: 'luxury-receptions',
-    index: '02',
-    title: 'Wedding Receptions',
-    tag: 'Fun, Warm & Classy',
-    summary:
-      'Modern wedding hosting with zero cheesy games or awkward jokes—just great energy, smooth transitions, genuine laughter, and a packed dance floor.',
-    deliverables: [
-      'Planning the order of events together with you and your planner',
-      'Hype couple entrances, sweet toast moments, and fun crowd interaction',
-      'Smooth handoff to your DJ and live band so the party never dies down',
-    ],
-    previewImage: stageLuxuryReception,
-    previewCaption: 'Chidi & Tolu’s Reception · Victoria Island, Lagos',
-    bookingFormat: 'Wedding Reception',
-  },
-  {
-    id: 'traditional-alaga',
-    index: '03',
-    title: 'Traditional Engagement (Chair Lady)',
+    title: 'Traditional Engagements (Chair Lady)',
     tag: 'Yoruba & Intertribal',
     summary:
-      'Warm, respectful Chair Lady hosting for either the bride’s or groom’s family—full of rich Yoruba prayers, joyful songs, and clear English bridging when two cultures come together.',
+      'Warm, respectful Chair Lady hosting for the bride’s or groom’s family—guiding family introductions, proposal letter reading, the Fila cap ceremony, prayers, and joyful songs.',
     deliverables: [
-      'Pre-wedding chat with both families so every custom is respected',
-      'Sweet prayers, playful banter, letter reading, and bride unveiling',
-      'Clear English translations for intertribal and international guests',
+      'Pre-event chat with both families so every custom and title is honoured',
+      'Joyful prayers, playful banter, letter reading, and bride unveiling',
+      'Clear English translations so intertribal and visiting guests feel right at home',
     ],
-    previewImage: stageRoyalTraditional,
-    previewCaption: 'Adebowale & Folarin Engagement · Lekki, Lagos',
+    previewImage: '/portfolio-images/event-bride-ceremony.jpg',
+    previewPosition: 'object-[50%_15%]',
+    previewCaption: 'Chair Lady guiding the bride during the Fila cap ceremony',
     bookingFormat: 'Traditional Engagement (Chair Lady)',
   },
   {
-    id: 'destination-private',
-    index: '04',
-    title: 'Birthdays, Milestones & Destination Events',
-    tag: 'Lagos, Abuja, UK, US & Beyond',
+    id: 'event-mc-hosting',
+    index: '02',
+    title: 'Weddings, Birthdays & Live MC Hosting',
+    tag: 'Oluwakemi Entertainment World',
     summary:
-      'From 50th and 60th birthday dinners to destination weddings in London, Dubai, or Houston—I travel with you and bring home-grown Nigerian warmth wherever you celebrate.',
+      'Lively, natural mic hosting for wedding receptions, milestone birthdays, outdoor parties, and corporate celebrations—keeping your guests smiling and the programme right on time.',
     deliverables: [
-      'Full weekend hosting for welcome drinks, ceremonies, and dinner parties',
-      'Direct coordination with local venues, DJs, and event planners abroad',
-      'Warm storytelling that makes every table feel like family',
+      'High-energy couple, celebrant, and family entrances timed with your band or DJ',
+      'Clean, relatable humour that keeps elders and young guests laughing together',
+      'Smooth crowd flow from welcome prayers to toasts and the dance floor',
     ],
-    previewImage: stageDestinationSummit,
-    previewCaption: 'Amara & Damilola’s Wedding · Mayfair, London',
-    bookingFormat: 'Destination / Private Party',
+    previewImage: '/portfolio-images/event-live-hosting.jpg',
+    previewPosition: 'object-[50%_18%]',
+    previewCaption: 'SHOBOWALE live on the mic commanding an outdoor celebration',
+    bookingFormat: 'Event MC & Hosting',
+  },
+  {
+    id: 'bride-price-packaging',
+    index: '03',
+    title: 'Bride Price Packaging & Framed Letters',
+    tag: 'Eru Iyawo & Keepsakes',
+    summary:
+      'Complete traditional engagement gift wrapping and styling—neatly wrapped Ankara boxes, stacked yams, fresh fruit hampers, golden bows, and custom gold-framed Proposal & Acceptance Letters.',
+    deliverables: [
+      'Neatly wrapped engagement boxes, hampers, yams, and fresh fruit baskets',
+      'Custom gold-framed Marriage Proposal & Acceptance Letter plaques',
+      'Colour-coordinated venue display set up cleanly before guests arrive',
+    ],
+    previewImage: '/portfolio-images/service-bride-price-packaging.jpg',
+    previewPosition: 'object-center',
+    previewCaption: 'Full Eru Iyawo gift boxes, yams, hampers & framed plaques',
+    bookingFormat: 'Bride Price Packaging & Letters',
+  },
+  {
+    id: 'event-catering-hospitality',
+    index: '04',
+    title: 'Event Catering & Refreshments',
+    tag: 'Food, Small Chops & Service',
+    summary:
+      'Tasty Nigerian party food, small chops, traditional engagement refreshments, and neat serving setup for weddings, engagements, birthdays, and family gatherings.',
+    deliverables: [
+      'Freshly cooked Nigerian party dishes, grilled platters, and small chops',
+      'Traditional engagement refreshments and well-presented serving stations',
+      'Friendly, tidy catering staff coordinated right alongside your event schedule',
+    ],
+    previewImage: '/portfolio-images/event-outdoor-celebration.jpg',
+    previewPosition: 'object-[50%_16%]',
+    previewCaption: 'Outdoor wedding hosting & full catering coordination',
+    bookingFormat: 'Event Catering & Refreshments',
   },
 ];
 
@@ -236,31 +266,31 @@ export const CLIENT_VOICES: ClientVoice[] = [
   {
     id: 'v1',
     quote:
-      'SHOBOWALE kept our 850 guests laughing all evening and somehow still finished right on time. Even when two speakers swapped slots last minute, she handled it so smoothly nobody noticed.',
-    author: 'Babatunde Adewale',
-    role: 'Managing Director, Meridian Energy Forum',
-    location: 'Oriental Hotel · Lagos',
-    eventTag: 'Corporate Dinner',
+      'SHOBOWALE handled our Chair Lady hosting AND wrapped our entire bride price display with framed acceptance letters. Both families could not stop taking photos of the setup!',
+    author: 'Funmilayo & Tunde Adekoya',
+    role: 'Bride & Groom',
+    location: 'Lekki · Lagos',
+    eventTag: 'Chair Lady & Packaging',
     rating: 5,
   },
   {
     id: 'v2',
     quote:
-      'She hosted both our morning traditional engagement and evening wedding reception in London. Both families loved her so much—everyone kept asking for her number after the party!',
-    author: 'Amara & Damilola Ogunbanjo',
-    role: 'Bride & Groom',
-    location: 'Mayfair · London',
-    eventTag: 'Full Wedding Day',
+      'Her energy on the mic is unmatched, and the catering she provided for our outdoor party had every single guest asking for seconds. Everything ran smoothly from start to finish.',
+    author: 'Babatunde Adewale',
+    role: 'Celebrant & Family Host',
+    location: 'Victoria Island · Lagos',
+    eventTag: 'Hosting & Catering',
     rating: 5,
   },
   {
     id: 'v3',
     quote:
-      'As an event planner, working with SHOBOWALE gives me total peace of mind. She reads the crowd fast, follows the schedule, works nicely with the DJ and band, and keeps the room happy all night.',
-    author: 'Teniola Adebayo',
-    role: 'Lead Planner, Aurelia Events',
-    location: 'Victoria Island · Lagos',
-    eventTag: 'Event Planner',
+      'She hosted both our traditional engagement and reception with so much warmth and respect. Even our friends who flew in from London understood every joke and danced all evening.',
+    author: 'Amara & Damilola Ogunbanjo',
+    role: 'Bride & Groom',
+    location: 'Lagos & London',
+    eventTag: 'Full Wedding Day',
     rating: 5,
   },
 ];

@@ -5,7 +5,6 @@ import { VENUE_AND_PLANNER_LOGOS } from '../data/portfolioData';
 import { CutoutAlagaPortrait } from './CutoutAlagaPortrait';
 import { EDITORIAL_EASE } from '../lib/editorialMotion';
 import heroSanyanBackdrop from '../assets/images/hero_sanyan_brown_backdrop_1795775858809.jpg';
-import heroSanyanSwatch from '../assets/images/hero_sanyan_swatch_panel_1795775861523.jpg';
 
 interface HeroSectionProps {
   onOpenBookingDrawer: () => void;
@@ -118,7 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 I host weddings, traditional engagements, corporate dinners, and private parties—bringing warmth, good humour, and easy energy to every room.
               </p>
               <p className="font-mono-tech mt-2.5 text-[10px] tracking-[0.18em] text-[#E5B869] uppercase">
-                Lagos · Abuja · London · Anywhere You Celebrate
+                Ogun State · Lagos · Nationwide · Anywhere You Celebrate
               </p>
             </motion.div>
           </div>
@@ -142,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.78, delay: 0.3, ease: EDITORIAL_EASE }}
               className="font-display-syne text-[clamp(1.75rem,2.9vw,2.55rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#F8F5F1] drop-shadow-[0_6px_24px_rgba(8,5,3,0.85)]"
             >
-              <span className="sr-only">SHOBOWALE Adeyemi — </span>
+              <span className="sr-only">SHOBOWALE Oluwakemi — </span>
               Your Event Host
               <span className="font-mc-signature mt-1 block text-[0.96em] font-normal not-italic leading-[1.12] tracking-[-0.015em] text-[#E5B869]">
                 &amp; Master of Ceremonies
@@ -200,183 +199,223 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ))}
           </div>
 
-          {/* Lower-Left Edge: Authentic Framed Nigerian Hand-Woven Sanyan Aso-Oke Swatch */}
-          <figure
-            className="absolute bottom-7 left-0 z-30 hidden will-change-transform sm:block lg:bottom-9"
-            style={{ transform: `translate3d(0, ${-p * 38}px, 0)` }}
-          >
-            <motion.div
-              initial={{ opacity: 0, x: -24, y: 12 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: EDITORIAL_EASE }}
-              className="w-[86px] rounded-none border border-[#E5B869]/55 bg-[#15100D]/92 p-1.5 shadow-[0_20px_50px_rgba(5,3,2,0.82)] backdrop-blur-md lg:w-[104px]"
-            >
-              <div className="relative h-[182px] w-full overflow-hidden rounded-none border border-[#F5EFE9]/16 lg:h-[218px]">
-                <img
-                  src={heroSanyanSwatch}
-                  alt="Macro detail of hand-woven Nigerian Yoruba Sanyan Aso-Oke native attire swatch"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center contrast-[1.06]"
-                />
-              </div>
-              <figcaption className="font-mono-tech mt-1.5 flex items-center justify-between px-0.5 text-[9px] tracking-[0.14em] text-[#E5B869] uppercase">
-                <span>SANYAN</span>
-                <span>01</span>
-              </figcaption>
-            </motion.div>
-          </figure>
 
           {/*
-            Unified 2:3 Portrait + Curved Halo Typography + Radiating Rectangular Ribbons Frame.
-            Locking all three layers to the exact portrait coordinate box guarantees that
-            "ADUNNI ADEYEMI" sweeps cleanly from the left around her Gele crown without ever
-            touching her headwrap, and stops a deliberate space before the green ribbon at all widths.
+            Unified 2:3 Architectural Gold Arch Portal + Subject Inside Frame + Outside Curved Name + Radiating Ribbons.
+            - Subject sits cleanly INSIDE the gold arch portal (left pillar straight up from bottom -> top arch over head -> right pillar).
+            - All three ribbons start strictly behind the solid center of the subject (left-[47%], z-10 behind z-20 subject) so their start edges never show.
+            - Gold arch line cuts cleanly BEFORE the green ribbon and resumes cleanly AFTER the bronze ribbon down to the bottom edge, never touching any ribbon.
+            - "SHOBOWALE · OLUWAKEMI" curves cleanly OUTSIDE the gold arch frame, stopping a clear space before the green ribbon.
           */}
           <div
             className="relative z-20 mx-auto aspect-[2/3] w-[268px] shrink-0 will-change-transform sm:w-[348px] lg:w-[392px] xl:w-[418px]"
-            style={{ transform: `translate3d(0, ${p * 38}px, 0)` }}
+            style={{ transform: `translate3d(0, ${p * 34}px, 0)` }}
           >
-            {/* Radiating Three Sharp-Edged Architectural Accent Ribbons Emerging Behind Right Side */}
+            {/* Radiating Three Sharp-Edged Architectural Accent Ribbons Emerging From Behind the Subject Through the Right Arch Cut */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[64%] top-[30%] z-10 h-[44%] w-[64%] will-change-transform sm:w-[76%] lg:w-[88%]"
-              style={{ transform: `translate3d(0, ${-p * 42}px, 0)` }}
+              className="pointer-events-none absolute left-[47%] top-[34%] z-10 h-[40%] w-[82%] sm:w-[95%] lg:w-[108%]"
             >
-              {/* Electric Lime (Green) Architectural Ribbon — emerges cleanly a deliberate space after the end of "ADEYEMI" */}
+              {/* Electric Lime (Green) Architectural Ribbon — Starts Behind Subject's Head/Gele */}
               <motion.div
                 initial={{ scaleX: 0, opacity: 0, rotate: -19 }}
                 animate={{ scaleX: 1, opacity: 1, rotate: -19 }}
                 transition={{ duration: 0.72, delay: 0.42, ease: EDITORIAL_EASE }}
                 style={{ transformOrigin: 'left center' }}
-                className="absolute left-0 top-[5%] h-7 w-[88%] rounded-none border border-[#130F0D]/40 bg-[#A3E635] shadow-[0_12px_30px_rgba(163,230,53,0.22)] sm:h-9 lg:h-10"
+                className="absolute left-0 top-[8%] h-7 w-[92%] rounded-none border border-[#130F0D]/40 bg-[#A3E635] shadow-[0_12px_30px_rgba(163,230,53,0.22)] sm:h-9 lg:h-10"
               />
-              {/* Brushed Champagne Gold Architectural Ribbon */}
+              {/* Brushed Champagne Gold Architectural Ribbon — Starts Behind Subject's Neck/Chest */}
               <motion.div
                 initial={{ scaleX: 0, opacity: 0, rotate: -10 }}
                 animate={{ scaleX: 1, opacity: 1, rotate: -10 }}
                 transition={{ duration: 0.72, delay: 0.5, ease: EDITORIAL_EASE }}
                 style={{ transformOrigin: 'left center' }}
-                className="absolute left-[8%] top-[35%] h-7 w-[96%] rounded-none border border-[#130F0D]/40 bg-[#E5B869] shadow-[0_12px_30px_rgba(229,184,105,0.24)] sm:h-9 lg:h-10"
+                className="absolute left-0 top-[38%] h-7 w-full rounded-none border border-[#130F0D]/40 bg-[#E5B869] shadow-[0_12px_30px_rgba(229,184,105,0.24)] sm:h-9 lg:h-10"
               />
-              {/* Cool Smoked Umber-Bronze Architectural Ribbon */}
+              {/* Cool Smoked Umber-Bronze Architectural Ribbon — Starts Behind Subject's Torso */}
               <motion.div
                 initial={{ scaleX: 0, opacity: 0, rotate: -2 }}
                 animate={{ scaleX: 1, opacity: 1, rotate: -2 }}
                 transition={{ duration: 0.72, delay: 0.58, ease: EDITORIAL_EASE }}
                 style={{ transformOrigin: 'left center' }}
-                className="absolute left-[4%] top-[65%] h-7 w-[82%] rounded-none border border-[#E5B869]/35 bg-[#5C4436] shadow-[0_12px_30px_rgba(10,6,4,0.45)] sm:h-9 lg:h-10"
+                className="absolute left-0 top-[68%] h-7 w-[86%] rounded-none border border-[#E5B869]/35 bg-[#5C4436] shadow-[0_12px_30px_rgba(10,6,4,0.45)] sm:h-9 lg:h-10"
               />
             </div>
 
-            {/* Creative Curved Halo Name ("SHOBOWALE ADEYEMI") Sweeping From Left, Round Over Gele Crown, Stopping Before the Green Ribbon */}
+            {/* Arch Portal Interior: Subject Framed Inside the Gold Arch (x=4%..96%, top=12.89%..100%, exact R=276 semicircle) */}
+            <motion.div
+              initial={{ opacity: 0, y: 34, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.95, delay: 0.08, ease: EDITORIAL_EASE }}
+              className="absolute bottom-0 left-[4%] right-[4%] top-[12.89%] z-20 overflow-hidden rounded-t-[9999px] bg-gradient-to-b from-[#17120F]/55 via-[#130F0D]/20 to-[#110D0B]/70"
+            >
+              <CutoutAlagaPortrait
+                src="/portfolio-images/erasebg-transformed-hq.png"
+                webpSrc="/portfolio-images/erasebg-transformed-hq.webp"
+                alt="SHOBOWALE Oluwakemi — Nigerian Event Host, Master of Ceremonies and Chair Lady"
+                className="relative z-20 h-full w-full origin-bottom translate-x-[6.5%] scale-[1.24] object-contain object-bottom drop-shadow-[0_24px_48px_rgba(8,5,3,0.92)]"
+              />
+            </motion.div>
+
+            {/* Gold Architectural Arch Frame (with clean cut across the 3 ribbons) + Outside Curved "SHOBOWALE · OLUWAKEMI" */}
             <motion.svg
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.92, delay: 0.28, ease: EDITORIAL_EASE }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.9, delay: 0.22, ease: EDITORIAL_EASE }}
               viewBox="0 0 600 900"
-              aria-label="SHOBOWALE Adeyemi"
+              aria-label="SHOBOWALE Oluwakemi"
               className="pointer-events-none absolute inset-0 z-30 h-full w-full overflow-visible select-none"
             >
               <defs>
                 {/*
-                  Gele center ≈ (286, 260), Gele outer radius ≈ 238.
-                  Baseline text orbit R = 282 keeps a crisp 44-unit gap outside her Gele crown so lettering never touches the headwrap.
-                  Sweeps clockwise from left (168°: x=10.2, y=318.6) over the crown (270°)
-                  to right (338°: x=547.5, y=154.4) — stopping cleanly a clear space before the green ribbon!
+                  Gold Arch Frame Geometry (viewBox 600x900, arch center = (300, 392), R = 276):
+                  - Left straight pillar: (24, 940) -> (24, 392)
+                  - Semicircular arch over head (apex y = 116): sweeps from 180° (24, 392) to 314° (491.7, 193.5),
+                    cutting cleanly BEFORE the green ribbon.
+                  - Right straight pillar resumes cleanly AFTER the bronze ribbon at (576, 626) straight down to (576, 940).
                 */}
-                <path
-                  id="adunni-gele-halo-arc"
-                  d="M 10.2 318.6 A 282 282 0 0 1 547.5 154.4"
-                  fill="none"
-                />
-                {/* Delicate inner editorial hairline orbit matching the sweep */}
-                <path
-                  id="adunni-gele-guide-arc"
-                  d="M 25.8 315.3 A 266 266 0 0 1 532.6 160.4"
-                  fill="none"
-                />
+                <linearGradient id="arch-gold-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FCECD0" />
+                  <stop offset="38%" stopColor="#E5B869" />
+                  <stop offset="72%" stopColor="#C9923F" />
+                  <stop offset="100%" stopColor="#F5DBA6" />
+                </linearGradient>
+
                 <linearGradient id="halo-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#FBF0D9" />
                   <stop offset="48%" stopColor="#E5B869" />
                   <stop offset="100%" stopColor="#C89543" />
                 </linearGradient>
+
+                {/*
+                  Outside Curved Name Orbit (R = 306 around same arch center (300, 392)):
+                  30 units strictly OUTSIDE the R = 276 gold arch frame so SHOBOWALE · OLUWAKEMI is outside the frame.
+                  Sweeps clockwise from left (184°: x=-5.3, y=370.7) over the gold arch apex
+                  to right (312°: x=504.8, y=164.6) — stopping cleanly before the green ribbon!
+                */}
+                <path
+                  id="shobowale-outside-arch-text"
+                  d="M -5.3 370.7 A 306 306 0 0 1 504.8 164.6"
+                  fill="none"
+                />
+
                 <filter id="halo-text-shadow" x="-20%" y="-20%" width="140%" height="140%">
                   <feDropShadow
                     dx="0"
                     dy="5"
                     stdDeviation="7"
                     floodColor="#090604"
-                    floodOpacity="0.88"
+                    floodOpacity="0.9"
+                  />
+                </filter>
+
+                <filter id="gold-frame-glow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow
+                    dx="0"
+                    dy="0"
+                    stdDeviation="4"
+                    floodColor="#E5B869"
+                    floodOpacity="0.32"
                   />
                 </filter>
               </defs>
 
-              {/* Subtle sculptural gold hairline arc & start/end diamond ornaments */}
-              <motion.use
-                href="#adunni-gele-guide-arc"
-                stroke="#E5B869"
-                strokeOpacity="0.34"
-                strokeWidth="1.2"
-                strokeDasharray="3 5"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.9, delay: 0.44, ease: EDITORIAL_EASE }}
-              />
-              <motion.polygon
-                points="25.8,310.3 30.8,315.3 25.8,320.3 20.8,315.3"
-                fill="#E5B869"
-                fillOpacity="0.82"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.54, ease: EDITORIAL_EASE }}
-              />
-              <motion.polygon
-                points="532.6,155.4 537.6,160.4 532.6,165.4 527.6,160.4"
-                fill="#A3E635"
-                fillOpacity="0.92"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.62, ease: EDITORIAL_EASE }}
+              {/* Main Gold Arch Frame — Part 1: Straight Up Left Edge -> Over Crown -> Cuts Before Green Ribbon */}
+              <motion.path
+                d="M 24 940 L 24 392 A 276 276 0 0 1 491.7 193.5"
+                fill="none"
+                stroke="url(#arch-gold-stroke)"
+                strokeWidth="3"
+                strokeLinecap="square"
+                filter="url(#gold-frame-glow)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.05, delay: 0.25, ease: EDITORIAL_EASE }}
               />
 
-              {/* Curved Authoritative Editorial Name */}
-              <text
+              {/* Delicate Inner Gold Double-Line Accent — Part 1 */}
+              <motion.path
+                d="M 33 940 L 33 392 A 267 267 0 0 1 485.5 200.0"
+                fill="none"
+                stroke="#E5B869"
+                strokeOpacity="0.42"
+                strokeWidth="1"
+                strokeLinecap="square"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.05, delay: 0.34, ease: EDITORIAL_EASE }}
+              />
+
+              {/* Architectural Gold Cut Cap Above the Three Ribbons */}
+              <motion.polygon
+                points="491.7,188.5 496.7,193.5 491.7,198.5 486.7,193.5"
+                fill="#E5B869"
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.95, ease: EDITORIAL_EASE }}
+              />
+
+              {/* Main Gold Arch Frame — Part 2: Resumes Cleanly After the Third Ribbon Straight Down to Bottom Edge */}
+              <motion.path
+                d="M 576 626 L 576 940"
+                fill="none"
+                stroke="url(#arch-gold-stroke)"
+                strokeWidth="3"
+                strokeLinecap="square"
+                filter="url(#gold-frame-glow)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.65, delay: 0.68, ease: EDITORIAL_EASE }}
+              />
+
+              {/* Delicate Inner Gold Double-Line Accent — Part 2 */}
+              <motion.path
+                d="M 567 626 L 567 940"
+                fill="none"
+                stroke="#E5B869"
+                strokeOpacity="0.42"
+                strokeWidth="1"
+                strokeLinecap="square"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.65, delay: 0.74, ease: EDITORIAL_EASE }}
+              />
+
+              {/* Architectural Gold Resume Cap Below the Third Ribbon */}
+              <motion.polygon
+                points="576,621 581,626 576,631 571,626"
+                fill="#E5B869"
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.45, delay: 0.95, ease: EDITORIAL_EASE }}
+              />
+
+              {/* Curved Authoritative Editorial Name — OUTSIDE the Gold Arch Frame */}
+              <motion.text
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.85, delay: 0.42, ease: EDITORIAL_EASE }}
                 filter="url(#halo-text-shadow)"
                 fontFamily="'Gloock', Georgia, serif"
                 fontWeight="400"
-                fontSize="48"
-                letterSpacing="5.5"
+                fontSize="38"
+                letterSpacing="3.6"
               >
                 <textPath
-                  href="#adunni-gele-halo-arc"
+                  href="#shobowale-outside-arch-text"
                   startOffset="50%"
                   textAnchor="middle"
                 >
                   <tspan fill="#F8F5F1">SHOBOWALE</tspan>
-                  <tspan fill="#E5B869" fontSize="30" dy="-5">
+                  <tspan fill="#E5B869" fontSize="24" dy="-3">
                     {' '}·{' '}
                   </tspan>
-                  <tspan fill="url(#halo-gold-grad)" dy="5">
-                    ADEYEMI
+                  <tspan fill="url(#halo-gold-grad)" dy="3">
+                    OLUWAKEMI
                   </tspan>
                 </textPath>
-              </text>
+              </motion.text>
             </motion.svg>
-
-            {/* Central Subject: High-Contrast Studio-Lit B&W Cutout Portrait Anchored to Bottom Edge */}
-            <motion.div
-              initial={{ opacity: 0, y: 38, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.95, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="relative z-20 h-full w-full"
-            >
-              <CutoutAlagaPortrait
-                src="/images/alaga-hero-portrait-cutout.png"
-                webpSrc="/images/alaga-hero-portrait-cutout.webp"
-                alt="SHOBOWALE Adeyemi — Premier Nigerian Master of Ceremonies and Luxury Compere"
-                className="relative z-20 h-full w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(8,5,3,0.94)]"
-              />
-            </motion.div>
           </div>
 
           {/* Lower-Right Editorial Index Caption (Desktop) */}
@@ -404,19 +443,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="relative z-30 border-t border-[#E5B869]/30 bg-[#120E0C]/92 backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3.5 sm:px-8 lg:flex-row lg:items-center lg:gap-8 lg:px-12">
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-1 text-xs text-[#DFD8D2] lg:justify-start">
-            <span className="font-medium text-[#F8F5F1]">
-              Next Open Dates:{' '}
-              <span className="text-[#E5B869]">Nov 2026 – Apr 2027</span>
-            </span>
-            <span aria-hidden="true" className="hidden text-[#F5EFE9]/25 sm:inline">
-              |
-            </span>
+          <div className="flex shrink-0 items-center text-xs text-[#DFD8D2]">
             <a
               href="#inquiry"
               className="font-mono-tech text-[11px] tracking-wider text-[#CFC7C0] transition-colors hover:text-[#E5B869]"
             >
-              @shobowaleadeyemi
+              @shobowaleoluwakemi
             </a>
           </div>
 

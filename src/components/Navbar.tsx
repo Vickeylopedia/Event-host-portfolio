@@ -145,9 +145,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
               aria-label="Expand navigation bar"
-              className="group relative z-10 flex cursor-pointer items-center gap-3 px-4 py-2 text-[#F8F5F1] focus-visible:outline-none sm:px-5"
+              className="group relative z-10 flex cursor-pointer items-center gap-2.5 px-3.5 py-1.5 text-[#F8F5F1] focus-visible:outline-none sm:gap-3 sm:px-4"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#E5B869]" />
+              <span className="h-6 w-6 shrink-0 overflow-hidden rounded-full shadow-sm">
+                <img
+                  src="/portfolio-images/brand-logo.png"
+                  alt="Oluwakemi Entertainment World logo"
+                  className="h-full w-full object-cover"
+                />
+              </span>
               <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#E5B869] uppercase">
                 {activeLink.index}
               </span>
@@ -171,43 +177,65 @@ export const Navbar: React.FC<NavbarProps> = ({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
-              className="relative z-10 flex items-center justify-between gap-3 px-2.5 py-1.5 sm:gap-4 sm:px-3.5 sm:py-2"
+              className="relative z-10 flex items-center justify-between gap-2.5 px-2.5 py-1.5 sm:gap-3.5 sm:px-3 sm:py-1.5"
             >
-              {/* Mobile Interactive Menu Trigger (No Logo, Zero Outline) */}
-              <button
-                type="button"
-                aria-expanded={mobileMenuOpen}
-                aria-label={
-                  mobileMenuOpen
-                    ? 'Close navigation menu'
-                    : 'Open navigation menu'
-                }
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white/[0.08] px-3.5 py-2 text-[#F8F5F1] transition-colors duration-200 hover:bg-white/[0.15] active:scale-95 focus-visible:outline-none md:hidden"
-              >
-                <span className="flex flex-col items-center justify-center gap-1.5">
-                  <span
-                    className={`block h-[1.5px] w-4 bg-[#E5B869] transition-transform duration-200 ease-out ${
-                      mobileMenuOpen ? 'translate-y-[3.75px] rotate-45' : ''
-                    }`}
+              {/* Brand Emblem Anchor (Circular Transparent Logo) */}
+              <div className="flex items-center gap-2">
+                <a
+                  href="#heritage"
+                  onClick={(e) => handleNavClick(e, '#heritage', 'heritage')}
+                  aria-label="SHOBOWALE Oluwakemi — Back to top"
+                  className="group flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:scale-105 focus-visible:outline-none"
+                >
+                  <img
+                    src="/portfolio-images/brand-logo.png"
+                    alt="Oluwakemi Entertainment World logo"
+                    className="h-full w-full object-cover"
                   />
-                  <span
-                    className={`block h-[1.5px] w-4 bg-[#F8F5F1] transition-transform duration-200 ease-out ${
-                      mobileMenuOpen ? '-translate-y-[3.75px] -rotate-45' : ''
-                    }`}
-                  />
-                </span>
-                <span className="flex items-baseline gap-1.5 whitespace-nowrap">
-                  <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[#E5B869]">
-                    {activeLink.index}
-                  </span>
-                  <span className="font-serif-editorial text-lg italic leading-none text-[#F8F5F1]">
-                    {activeLink.label}
-                  </span>
-                </span>
-              </button>
+                </a>
 
-              {/* Desktop Creative Editorial Navigation Links (No Logo, Zero Outline) */}
+                {/* Mobile Interactive Menu Trigger */}
+                <button
+                  type="button"
+                  aria-expanded={mobileMenuOpen}
+                  aria-label={
+                    mobileMenuOpen
+                      ? 'Close navigation menu'
+                      : 'Open navigation menu'
+                  }
+                  onClick={() => setMobileMenuOpen((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white/[0.08] px-3 py-2 text-[#F8F5F1] transition-colors duration-200 hover:bg-white/[0.15] active:scale-95 focus-visible:outline-none md:hidden"
+                >
+                  <span className="flex flex-col items-center justify-center gap-1.5">
+                    <span
+                      className={`block h-[1.5px] w-4 bg-[#E5B869] transition-transform duration-200 ease-out ${
+                        mobileMenuOpen ? 'translate-y-[3.75px] rotate-45' : ''
+                      }`}
+                    />
+                    <span
+                      className={`block h-[1.5px] w-4 bg-[#F8F5F1] transition-transform duration-200 ease-out ${
+                        mobileMenuOpen ? '-translate-y-[3.75px] -rotate-45' : ''
+                      }`}
+                    />
+                  </span>
+                  <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+                    <span className="font-mono-tech text-[9px] tracking-[0.16em] text-[#E5B869]">
+                      {activeLink.index}
+                    </span>
+                    <span className="font-serif-editorial text-lg italic leading-none text-[#F8F5F1]">
+                      {activeLink.label}
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              {/* Delicate Colorless Hairline Divider After Logo on Desktop */}
+              <span
+                aria-hidden="true"
+                className="hidden h-4 w-px bg-white/18 md:block"
+              />
+
+              {/* Desktop Creative Editorial Navigation Links */}
               <nav
                 aria-label="Primary Navigation"
                 onMouseLeave={() => setHoveredId(null)}

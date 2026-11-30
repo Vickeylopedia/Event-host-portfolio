@@ -20,9 +20,6 @@ import {
   sectionHeaderSideItem,
 } from '../lib/editorialMotion';
 import heroSanyanSwatch from '../assets/images/hero_sanyan_swatch_panel_1795775861523.jpg';
-import stageCorporateGala from '../assets/images/stage_corporate_gala_1795776533267.jpg';
-import stageLuxuryReception from '../assets/images/stage_luxury_reception_1795776536049.jpg';
-import stageRoyalTraditional from '../assets/images/stage_royal_traditional_1795776536054.jpg';
 
 interface StagesCommandedProps {
   onBookSimilarCeremony: (bookingFormat: string, city: string) => void;
@@ -32,44 +29,47 @@ interface StagesCommandedProps {
 
 const CATEGORIES: StageCategory[] = [
   'All Events',
-  'Corporate',
-  'Weddings',
-  'Traditional',
-  'Abroad',
+  'Hosting',
+  'Engagements',
+  'Packaging',
+  'Catering',
 ];
 
 const RIBBON_ITEMS = [
-  'WEDDING RECEPTIONS',
-  'CORPORATE DINNERS',
   'CHAIR LADY',
-  'BIRTHDAYS & PARTIES',
-  'DESTINATION EVENTS',
-  'GOOD ENERGY ALWAYS',
+  'EVENT MC',
+  'BRIDE PRICE PACKAGING',
+  'EVENT CATERING',
+  'ACCEPTANCE LETTERS',
+  'WEDDINGS & PARTIES',
 ];
 
 const SIGNATURE_PILLARS = [
   {
-    id: 'pillar-corporate',
-    category: 'Corporate' as StageCategory,
-    title: 'CORPORATE & WORK EVENTS.',
-    copy: 'Keeping conferences, award nights, and office dinners lively, respectful, and running right on time.',
-    image: stageCorporateGala,
+    id: 'pillar-hosting',
+    category: 'Hosting' as StageCategory,
+    title: 'EVENT MC & CHAIR LADY.',
+    copy: 'Warm, lively mic hosting for traditional engagements, wedding receptions, birthdays, and family parties.',
+    image: '/portfolio-images/event-live-hosting.jpg',
+    objectPosition: 'object-[50%_18%]',
     imagePosition: 'bottom' as const,
   },
   {
-    id: 'pillar-receptions',
-    category: 'Weddings' as StageCategory,
-    title: 'WEDDING RECEPTIONS.',
-    copy: 'Fun, classy receptions with great entrances, warm jokes, sweet family toasts, and a full dance floor.',
-    image: stageLuxuryReception,
+    id: 'pillar-packaging',
+    category: 'Packaging' as StageCategory,
+    title: 'BRIDE PRICE PACKAGING.',
+    copy: 'Luxury Eru Iyawo gift boxes, yams, fresh fruit hampers, and gold-framed Proposal & Acceptance Letters.',
+    image: '/portfolio-images/service-bride-price-packaging.jpg',
+    objectPosition: 'object-center',
     imagePosition: 'top' as const,
   },
   {
-    id: 'pillar-heritage',
-    category: 'Traditional' as StageCategory,
-    title: 'TRADITIONAL ENGAGEMENTS.',
-    copy: 'Joyful Chair Lady hosting with family prayers, proper respect, and clear English so every guest feels included.',
-    image: stageRoyalTraditional,
+    id: 'pillar-catering',
+    category: 'Catering' as StageCategory,
+    title: 'EVENT CATERING & HOSTING.',
+    copy: 'Delicious Nigerian party dishes, small chops, traditional refreshments, and neat serving for happy guests.',
+    image: '/portfolio-images/event-outdoor-celebration.jpg',
+    objectPosition: 'object-[50%_16%]',
     imagePosition: 'bottom' as const,
   },
 ];
@@ -400,7 +400,7 @@ export const StagesCommanded: React.FC<StagesCommandedProps> = ({
                         src={pillar.image}
                         alt={pillar.title}
                         referrerPolicy="no-referrer"
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        className={`aspect-[16/10] w-full object-cover ${pillar.objectPosition} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105`}
                       />
                     </div>
                   )}
@@ -436,7 +436,7 @@ export const StagesCommanded: React.FC<StagesCommandedProps> = ({
                         src={pillar.image}
                         alt={pillar.title}
                         referrerPolicy="no-referrer"
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        className={`aspect-[16/10] w-full object-cover ${pillar.objectPosition} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105`}
                       />
                     </div>
                   )}
@@ -676,6 +676,8 @@ export const StagesCommanded: React.FC<StagesCommandedProps> = ({
                             draggable={false}
                             referrerPolicy="no-referrer"
                             className={`h-full w-full object-cover ${
+                              stage.imagePosition || 'object-center'
+                            } ${
                               isInstantJump
                                 ? 'transition-none'
                                 : 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
@@ -880,7 +882,9 @@ export const StagesCommanded: React.FC<StagesCommandedProps> = ({
                       src={selectedStage.image}
                       alt={selectedStage.title}
                       referrerPolicy="no-referrer"
-                      className="aspect-[4/3] w-full object-cover"
+                      className={`aspect-[4/3] w-full object-cover ${
+                        selectedStage.imagePosition || 'object-center'
+                      }`}
                     />
                   </div>
                   <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[#171311]/15 pt-4 text-xs tabular-nums">

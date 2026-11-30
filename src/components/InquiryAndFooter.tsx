@@ -18,7 +18,6 @@ import {
   sectionHeaderItem,
 } from '../lib/editorialMotion';
 import heroSanyanBackdrop from '../assets/images/hero_sanyan_brown_backdrop_1795775858809.jpg';
-import stageDestinationSummit from '../assets/images/stage_destination_summit_1795776536415.jpg';
 
 export interface BookingPrefill {
   eventType?: string;
@@ -87,13 +86,13 @@ export const InquiryAndFooter: React.FC<InquiryAndFooterProps> = ({
 
   const whatsappHref = useMemo(
     () =>
-      `https://wa.me/2348095550192?text=${encodeURIComponent(outgoingMessage)}`,
+      `https://wa.me/2348029281153?text=${encodeURIComponent(outgoingMessage)}`,
     [outgoingMessage]
   );
 
   const emailHref = useMemo(() => {
-    const subject = 'Booking Inquiry — SHOBOWALE Adeyemi';
-    return `mailto:bookings@shobowaleadeyemi.com?subject=${encodeURIComponent(
+    const subject = 'Booking Inquiry — SHOBOWALE Oluwakemi';
+    return `mailto:oluwapelumioluwakemi18@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(outgoingMessage)}`;
   }, [outgoingMessage]);
@@ -164,12 +163,12 @@ export const InquiryAndFooter: React.FC<InquiryAndFooterProps> = ({
               className="pointer-events-none absolute inset-0 z-0"
             >
               <img
-                src={stageDestinationSummit}
+                src="/portfolio-images/brand-showcase-banner.jpg"
                 alt=""
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover opacity-[0.26] contrast-[1.08]"
+                className="h-full w-full object-cover object-[50%_26%] opacity-[0.28] contrast-[1.06]"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#14100D]/95 via-[#14100D]/86 to-[#14100D]/76" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#14100D]/94 via-[#14100D]/84 to-[#14100D]/72" />
             </div>
 
             <div className="relative z-10 p-6 sm:p-9 lg:p-11">
@@ -277,22 +276,53 @@ export const InquiryAndFooter: React.FC<InquiryAndFooterProps> = ({
 
           {/* Direct Booking Desks & Tactile Links */}
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
-            <div className="space-y-2 md:col-span-6">
-              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#E5B869] uppercase">
-                Reach Out Directly
-              </p>
-              <a
-                href="mailto:bookings@shobowaleadeyemi.com"
-                className="block font-serif-editorial text-2xl font-semibold text-[#F8F5F1] transition-colors hover:text-[#A3E635] sm:text-3xl"
-              >
-                bookings@shobowaleadeyemi.com
-              </a>
-              <p className="text-xs text-[#BEB4AC] tabular-nums sm:text-sm">
-                Lagos: +234 809 555 0192 · London: +44 20 7946 0821
-              </p>
+            <div className="flex items-start gap-4 sm:gap-5 md:col-span-7">
+              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:h-16 sm:w-16">
+                <img
+                  src="/portfolio-images/brand-logo.png"
+                  alt="Oluwakemi Entertainment World logo"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="min-w-0 space-y-2">
+                <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#E5B869] uppercase">
+                  SHOBOWALE Oluwakemi · Oluwakemi Entertainment World
+                </p>
+                <a
+                  href="mailto:oluwapelumioluwakemi18@gmail.com"
+                  className="block break-all font-serif-editorial text-xl font-semibold text-[#F8F5F1] transition-colors hover:text-[#A3E635] sm:text-2xl lg:text-[1.75rem]"
+                >
+                  oluwapelumioluwakemi18@gmail.com
+                </a>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#DFD8D2] tabular-nums sm:text-sm">
+                  <a
+                    href="https://wa.me/2348029281153"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[#A3E635]"
+                  >
+                    08029281153{' '}
+                    <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#A3E635] uppercase">
+                      (WhatsApp)
+                    </span>
+                  </a>
+                  <span aria-hidden="true" className="text-[#F5EFE9]/25">
+                    ·
+                  </span>
+                  <a
+                    href="tel:08069302527"
+                    className="transition-colors hover:text-[#E5B869]"
+                  >
+                    08069302527
+                  </a>
+                </div>
+                <p className="text-xs leading-relaxed text-[#BEB4AC] sm:text-sm">
+                  4, Fajuyi Street, Off Bayo Block, Oju-Ore, Sango Otta, Ogun State
+                </p>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 md:col-span-6 md:justify-end">
+            <div className="flex flex-wrap items-center gap-2.5 md:col-span-5 md:justify-end">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}
@@ -319,10 +349,10 @@ export const InquiryAndFooter: React.FC<InquiryAndFooterProps> = ({
 
           <div className="mt-10 flex flex-col gap-2 border-t border-[#F5EFE9]/10 pt-6 text-xs text-[#9C928B] sm:flex-row sm:items-center sm:justify-between">
             <p>
-              © {new Date().getFullYear()} SHOBOWALE Adeyemi. All rights
-              reserved.
+              © {new Date().getFullYear()} SHOBOWALE Oluwakemi · Oluwakemi
+              Entertainment World. All rights reserved.
             </p>
-            <p>Lagos · Abuja · London · Available Worldwide</p>
+            <p>Oju-Ore, Sango Otta, Ogun State · Available Nationwide</p>
           </div>
         </div>
 
@@ -344,16 +374,25 @@ export const InquiryAndFooter: React.FC<InquiryAndFooterProps> = ({
             className="flex h-full w-full max-w-lg flex-col border-l border-[#E5B869]/35 bg-[#15110E] text-[#F8F5F1] shadow-[-24px_0_70px_rgba(0,0,0,0.85)]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#F5EFE9]/12 px-6 py-5">
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#A3E635] uppercase">
-                  Quick Booking · Lagos &amp; London
-                </p>
-                <h3
-                  id="booking-drawer-heading"
-                  className="mt-1 font-serif-editorial text-2xl font-bold text-[#F8F5F1]"
-                >
-                  Send a Message
-                </h3>
+              <div className="flex items-center gap-3.5">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full shadow-md">
+                  <img
+                    src="/portfolio-images/brand-logo.png"
+                    alt="Oluwakemi Entertainment World logo"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="font-mono-tech text-[10px] tracking-[0.18em] text-[#A3E635] uppercase">
+                    Oluwakemi Entertainment · Quick Booking
+                  </p>
+                  <h3
+                    id="booking-drawer-heading"
+                    className="mt-0.5 font-serif-editorial text-2xl font-bold text-[#F8F5F1]"
+                  >
+                    Send a Message
+                  </h3>
+                </div>
               </div>
               <button
                 type="button"

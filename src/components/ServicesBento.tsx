@@ -14,19 +14,15 @@ import {
 } from '../lib/editorialMotion';
 import heroSanyanBackdrop from '../assets/images/hero_sanyan_brown_backdrop_1795775858809.jpg';
 import heroSanyanSwatch from '../assets/images/hero_sanyan_swatch_panel_1795775861523.jpg';
-import stageCorporateGala from '../assets/images/stage_corporate_gala_1795776533267.jpg';
-import stageLuxuryReception from '../assets/images/stage_luxury_reception_1795776536049.jpg';
-import stageRoyalTraditional from '../assets/images/stage_royal_traditional_1795776536054.jpg';
-import stageDestinationSummit from '../assets/images/stage_destination_summit_1795776536415.jpg';
 
 interface ServicesBentoProps {
   onSelectServiceInquiry: (bookingFormat: string) => void;
 }
 
 const MASTERY_METRICS = [
-  { label: 'Keeping Events Running On Time', value: 100, color: '#A3E635' },
-  { label: 'Reading The Crowd & Good Energy', value: 98, color: '#E5B869' },
-  { label: 'Yoruba & English Fluency', value: 100, color: '#171311' },
+  { label: 'Chair Lady & Live Event Hosting', value: 100, color: '#A3E635' },
+  { label: 'Bride Price Packaging & Letters', value: 100, color: '#E5B869' },
+  { label: 'Event Catering & Hospitality', value: 98, color: '#171311' },
 ];
 
 export const ServicesBento: React.FC<ServicesBentoProps> = ({
@@ -79,97 +75,97 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({
             <span aria-hidden="true" className="h-px w-6 bg-[#A3E635]" />
           </motion.p>
 
-          {/* Interactive Oversized Poster Statement with Live Inline Stage Photographs */}
+          {/* Interactive Oversized Poster Statement with Live Inline Real Photographs */}
           <motion.h2
             variants={sectionHeaderItem}
             className="font-display-syne mx-auto max-w-5xl text-2xl font-extrabold leading-[1.35] tracking-tight text-[#F8F5F1] uppercase sm:text-4xl lg:text-[2.95rem]"
           >
-            Hosting{' '}
+            Bringing Joy To{' '}
             <button
               type="button"
-              onMouseEnter={() => setActiveId('corporate-gala')}
-              onClick={() => setActiveId('corporate-gala')}
-              aria-label="Highlight Corporate Events"
+              onMouseEnter={() => setActiveId('chair-lady-engagements')}
+              onClick={() => setActiveId('chair-lady-engagements')}
+              aria-label="Highlight Traditional Engagements"
               className={`group relative mx-1 inline-block h-9 w-16 cursor-pointer overflow-hidden rounded-[2px] border align-middle transition-all duration-300 hover:-rotate-2 hover:scale-110 sm:h-12 sm:w-24 ${
-                activeId === 'corporate-gala'
+                activeId === 'chair-lady-engagements'
                   ? 'border-[#A3E635] ring-2 ring-[#A3E635]/50'
                   : 'border-[#E5B869]/50'
               }`}
             >
               <img
-                src={stageCorporateGala}
-                alt="Corporate Event Dinner"
+                src="/portfolio-images/event-bride-ceremony.jpg"
+                alt="Traditional Engagement Chair Lady"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[50%_18%]"
               />
             </button>{' '}
-            <span className="text-[#A3E635]">Company Dinners,</span>{' '}
+            <span className="text-[#A3E635]">Traditional Engagements,</span>{' '}
             <button
               type="button"
-              onMouseEnter={() => setActiveId('luxury-receptions')}
-              onClick={() => setActiveId('luxury-receptions')}
-              aria-label="Highlight Wedding Receptions"
+              onMouseEnter={() => setActiveId('event-mc-hosting')}
+              onClick={() => setActiveId('event-mc-hosting')}
+              aria-label="Highlight Live Event Hosting"
               className={`group relative mx-1 inline-block h-9 w-16 cursor-pointer overflow-hidden rounded-[2px] border align-middle transition-all duration-300 hover:rotate-2 hover:scale-110 sm:h-12 sm:w-24 ${
-                activeId === 'luxury-receptions'
+                activeId === 'event-mc-hosting'
                   ? 'border-[#A3E635] ring-2 ring-[#A3E635]/50'
                   : 'border-[#E5B869]/50'
               }`}
             >
               <img
-                src={stageLuxuryReception}
-                alt="Wedding Reception"
+                src="/portfolio-images/event-live-hosting.jpg"
+                alt="Live Event MC Hosting"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[50%_18%]"
               />
             </button>{' '}
             <span className="font-serif-editorial font-semibold italic normal-case text-[#E5B869]">
-              Wedding Receptions,
+              Live Event Hosting,
             </span>{' '}
             <button
               type="button"
-              onMouseEnter={() => setActiveId('traditional-alaga')}
-              onClick={() => setActiveId('traditional-alaga')}
-              aria-label="Highlight Traditional Engagements"
+              onMouseEnter={() => setActiveId('bride-price-packaging')}
+              onClick={() => setActiveId('bride-price-packaging')}
+              aria-label="Highlight Bride Price Packaging"
               className={`group relative mx-1 inline-block h-9 w-16 cursor-pointer overflow-hidden rounded-[2px] border align-middle transition-all duration-300 hover:-rotate-2 hover:scale-110 sm:h-12 sm:w-24 ${
-                activeId === 'traditional-alaga'
+                activeId === 'bride-price-packaging'
                   ? 'border-[#A3E635] ring-2 ring-[#A3E635]/50'
                   : 'border-[#E5B869]/50'
               }`}
             >
               <img
-                src={stageRoyalTraditional}
-                alt="Traditional Engagement"
+                src="/portfolio-images/service-bride-price-packaging.jpg"
+                alt="Bride Price Packaging and Hampers"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
               />
             </button>{' '}
-            Traditional Engagements &amp;{' '}
+            Bride Price Packaging &amp;{' '}
             <button
               type="button"
-              onMouseEnter={() => setActiveId('destination-private')}
-              onClick={() => setActiveId('destination-private')}
-              aria-label="Highlight Destination Parties"
+              onMouseEnter={() => setActiveId('event-catering-hospitality')}
+              onClick={() => setActiveId('event-catering-hospitality')}
+              aria-label="Highlight Event Catering"
               className={`group relative mx-1 inline-block h-9 w-16 cursor-pointer overflow-hidden rounded-[2px] border align-middle transition-all duration-300 hover:rotate-2 hover:scale-110 sm:h-12 sm:w-24 ${
-                activeId === 'destination-private'
+                activeId === 'event-catering-hospitality'
                   ? 'border-[#A3E635] ring-2 ring-[#A3E635]/50'
                   : 'border-[#E5B869]/50'
               }`}
             >
               <img
-                src={stageDestinationSummit}
-                alt="Destination Party Abroad"
+                src="/portfolio-images/event-outdoor-celebration.jpg"
+                alt="Event Catering and Outdoor Celebrations"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-[50%_18%]"
               />
             </button>{' '}
-            Parties Abroad.
+            Event Catering.
           </motion.h2>
 
           <motion.p
             variants={sectionHeaderItem}
             className="mt-5 text-xs tracking-wide text-[#BEB4AC] sm:text-sm"
           >
-            Tap or hover on any photo above — or pick a service below — to see how I host each kind of event.
+            Tap or hover on any photo above — or pick a service below — to see how I support your celebration.
           </motion.p>
         </motion.div>
       </div>
@@ -190,7 +186,9 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({
                   src={activeDiscipline.previewImage}
                   alt={activeDiscipline.title}
                   referrerPolicy="no-referrer"
-                  className="aspect-[16/11] w-full object-cover transition-transform duration-500"
+                  className={`aspect-[16/11] w-full object-cover ${
+                    activeDiscipline.previewPosition || 'object-center'
+                  } transition-transform duration-500`}
                 />
                 {/* Authentic Sanyan Textile Corner Accent Strip */}
                 <div className="absolute left-0 top-0 h-full w-2.5 overflow-hidden border-r border-[#E5B869]/60">
